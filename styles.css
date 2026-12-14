@@ -228,7 +228,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip:hover{color:var(--ink);border-color:rgba(65,224,200,.45);background:rgba(65,224,200,.08);transform:translateY(-2px)}
 
 /* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
 .card{
   position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
   border:1px solid var(--line);border-radius:var(--radius);padding:26px;
