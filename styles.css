@@ -339,7 +339,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .gal__item.is-in{opacity:1;transform:none}
 .gal__item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),filter .5s var(--ease);filter:saturate(.9)}
-.gal__item--fit img{object-fit:contain;background:#fff}
+.gal__item--fit img{object-fit:contain;background:#0b0d14}
 .gal__item:hover,.gal__item:focus-visible{border-color:rgba(65,224,200,.5);box-shadow:0 26px 60px -34px rgba(65,224,200,.75);outline:none}
 .gal__item:hover img,.gal__item:focus-visible img{transform:scale(1.05);filter:saturate(1.05)}
 .gal__cap{
