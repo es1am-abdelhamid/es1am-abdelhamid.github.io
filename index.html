@@ -25,6 +25,7 @@
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
+    <a href="#cad">CAD</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -207,23 +208,29 @@
         <span class="card__cta">View repository →</span>
       </a>
 
-      <a class="card reveal" href="https://github.com/es1am-abdelhamid/2DOF_Robotic_Arm" target="_blank" rel="noopener">
+      <div class="card reveal">
         <span class="card__glow" aria-hidden="true"></span>
         <div class="card__top"><span class="card__kind">Robotics</span><span class="card__lang">C++ · ESP32</span></div>
         <h3>Wireless 2-DOF robotic arm</h3>
         <p>Two ESP32 boards: a hand controller with an MPU6050 for motion tracking, and a robot controller driving yaw and pitch joints, both reachable from a live browser dashboard.</p>
         <div class="card__tags"><span>ESP32</span><span>MPU6050</span><span>web dashboard</span></div>
-        <span class="card__cta">View repository →</span>
-      </a>
+        <div class="card__links">
+          <a href="https://github.com/es1am-abdelhamid/2DOF_Robotic_Arm" target="_blank" rel="noopener">Repository →</a>
+          <a href="https://grabcad.com/library/2-dof-robotic-arm-mechanical-design-complete-assembly-1" target="_blank" rel="noopener">GrabCAD model →</a>
+        </div>
+      </div>
 
-      <a class="card reveal" href="https://github.com/es1am-abdelhamid/RC_Car" target="_blank" rel="noopener">
+      <div class="card reveal">
         <span class="card__glow" aria-hidden="true"></span>
         <div class="card__top"><span class="card__kind">Embedded control</span><span class="card__lang">C++ · Arduino</span></div>
         <h3>PD line follower with obstacle avoidance</h3>
         <p>An Arduino Uno car tracking a line with two TCRT5000 sensors under PD control, plus an HC-SR04 routine that stops and sweeps a servo pair around obstacles. Proteus simulation and full design report included.</p>
         <div class="card__tags"><span>Arduino</span><span>PD control</span><span>Proteus</span></div>
-        <span class="card__cta">View repository →</span>
-      </a>
+        <div class="card__links">
+          <a href="https://github.com/es1am-abdelhamid/RC_Car" target="_blank" rel="noopener">Repository →</a>
+          <a href="https://grabcad.com/library/autonomous-pd-line-follower-obstacle-avoidance-rc-car-chassis-1" target="_blank" rel="noopener">GrabCAD model →</a>
+        </div>
+      </div>
 
       <a class="card reveal" href="https://github.com/es1am-abdelhamid/OHV-pushrod-Engine-Mechanism" target="_blank" rel="noopener">
         <span class="card__glow" aria-hidden="true"></span>
@@ -272,9 +279,60 @@
     </div>
   </section>
 
-  <section class="section" id="skills">
+  <section class="section" id="cad">
     <div class="section__head reveal">
       <span class="section__num">04</span>
+      <h2>CAD models</h2>
+    </div>
+    <p class="section__intro reveal">
+      SOLIDWORKS assemblies published on GrabCAD. Both are the mechanical half of a robotics
+      repository above; every model on the account is listed here.
+    </p>
+    <div class="cad">
+      <article class="cad__item reveal">
+        <div class="cad__meta">
+          <span class="tag tag--conf">SOLIDWORKS</span>
+          <span>Published 11 December 2026 · 10 downloads · 1 like</span>
+        </div>
+        <h3>2-DOF Robotic Arm – Mechanical Design &amp; Complete Assembly</h3>
+        <p>A yaw-and-pitch arm modelled as one SOLIDWORKS assembly: a cylindrical base, a first link of about 200 mm, a second of about 150 mm, custom motor brackets, and an enclosure sized for the AC-DC supply, the 5 V and 12 V buck converters, the H-bridge, an ESP32 and a 20 × 20 mm fan.</p>
+        <ul class="cad__facts">
+          <li>Single-file assembly</li>
+          <li>3D-printable parts</li>
+          <li>Electronics packaging</li>
+        </ul>
+        <div class="cad__links">
+          <a href="https://grabcad.com/library/2-dof-robotic-arm-mechanical-design-complete-assembly-1" target="_blank" rel="noopener">Model on GrabCAD →</a>
+          <a href="https://github.com/es1am-abdelhamid/2DOF_Robotic_Arm" target="_blank" rel="noopener">Matching repository →</a>
+        </div>
+      </article>
+
+      <article class="cad__item reveal">
+        <div class="cad__meta">
+          <span class="tag tag--conf">SOLIDWORKS</span>
+          <span>Published 6 June 2026 · 634 downloads · 20 likes</span>
+        </div>
+        <h3>Autonomous PD Line Follower &amp; Obstacle Avoidance RC Car Chassis</h3>
+        <p>The full chassis for the line-following car: mounts for an Arduino Uno, an L293D/L298N driver and the batteries, a dual-servo scanning mechanism, a front HC-SR04 mount, and low IR sensor mounts placed for ground clearance. Fifteen files, assemblies and parts.</p>
+        <ul class="cad__facts">
+          <li>15 CAD files</li>
+          <li>Servo scan mechanism</li>
+          <li>Sensor mounting</li>
+        </ul>
+        <div class="cad__links">
+          <a href="https://grabcad.com/library/autonomous-pd-line-follower-obstacle-avoidance-rc-car-chassis-1" target="_blank" rel="noopener">Model on GrabCAD →</a>
+          <a href="https://github.com/es1am-abdelhamid/RC_Car" target="_blank" rel="noopener">Matching repository →</a>
+        </div>
+      </article>
+    </div>
+    <div class="research__links reveal">
+      <a class="chip" href="https://grabcad.com/eslam.abdelhamid.abdel.razek-1" target="_blank" rel="noopener">GrabCAD profile</a>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section__head reveal">
+      <span class="section__num">05</span>
       <h2>Skills</h2>
     </div>
     <div class="skills">
@@ -299,7 +357,7 @@
 
   <section class="section section--contact" id="contact">
     <div class="section__head reveal">
-      <span class="section__num">05</span>
+      <span class="section__num">06</span>
       <h2>Contact</h2>
     </div>
     <div class="contact reveal">
@@ -309,6 +367,7 @@
         <a href="https://scholar.google.com/citations?user=Rn1LUDEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar<span>Publications</span></a>
         <a href="https://github.com/es1am-abdelhamid" target="_blank" rel="noopener">GitHub<span>Code</span></a>
         <a href="https://www.linkedin.com/in/es1am-abde1hamid" target="_blank" rel="noopener">LinkedIn<span>Profile</span></a>
+        <a href="https://grabcad.com/eslam.abdelhamid.abdel.razek-1" target="_blank" rel="noopener">GrabCAD<span>CAD models</span></a>
         <a href="https://orcid.org/0009-0000-6822-1182" target="_blank" rel="noopener">ORCID<span>0009-0000-6822-1182</span></a>
       </div>
     </div>
