@@ -379,7 +379,7 @@ body.lb-lock{overflow:hidden}
   .hero__signal{opacity:.32;width:70vw;right:-16vw;bottom:6vh}
 }
 @media (max-width:640px){
-  .nav__links{gap:10px;font-size:.71rem}
+  .nav__links{gap:8px;font-size:.75rem;flex-wrap:nowrap;white-space:nowrap}
   .gal{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
   .gal--single{grid-template-columns:minmax(0,100%)}
   .card__media{margin:-20px -20px 14px}
