@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eslam A. Abd El-Razek — Mechatronics, Biomedical Signals, Machine Learning</title>
+<meta name="description" content="Eslam A. Abd El-Razek — mechatronics engineering student at AASTMT, Cairo. Research on ECG, respiratory sounds and EEG with machine learning, plus embedded robotics and mechanical design.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080c'/%3E%3Cpath d='M6 34h10l5-12 7 24 6-16 4 8h20' fill='none' stroke='%2341e0c8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">
+    <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M4 34h10l5-12 7 24 6-16 4 8h24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Eslam A. Abd El-Razek</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero__aurora" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+    </div>
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Mechatronics engineering · AASTMT, Cairo</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Eslam A.</span></span>
+        <span class="line"><span>Abd El-Razek</span></span>
+      </h1>
+      <p class="hero__lead">
+        I work where signals meet hardware: machine learning on biomedical data
+        (ECG, respiratory sounds, EEG) and mechatronic systems that sense, decide and move.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#research">See the research</a>
+        <a class="btn btn--ghost" href="#projects">Browse projects</a>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>Publications</dt><dd><span class="count" data-count="3">0</span></dd></div>
+        <div class="stat"><dt>Public repositories</dt><dd><span class="count" data-count="9">0</span></dd></div>
+        <div class="stat"><dt>IEEE conferences</dt><dd><span class="count" data-count="2">0</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__signal" aria-hidden="true">
+      <svg class="ecg" viewBox="0 0 420 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="traceGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#41e0c8" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#41e0c8"/>
+            <stop offset="70%" stop-color="#8b7bff"/>
+            <stop offset="100%" stop-color="#8b7bff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="ecg__base" d="M0 90 H60 l14 -34 12 68 12 -34 H150 l16 -46 14 92 14 -46 H250 l12 -22 10 44 10 -22 H340 l14 -30 12 60 10 -30 H420"/>
+        <path class="ecg__pulse" d="M0 90 H60 l14 -34 12 68 12 -34 H150 l16 -46 14 92 14 -46 H250 l12 -22 10 44 10 -22 H340 l14 -30 12 60 10 -30 H420"/>
+      </svg>
+      <p class="hero__signal-label">biomedical signals → features → decisions</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section__head reveal">
+      <span class="section__num">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about">
+      <div class="about__text reveal">
+        <p class="lead">
+          I'm a mechatronics engineering student at the College of Engineering,
+          Arab Academy for Science, Technology and Maritime Transport (AASTMT) in Cairo.
+        </p>
+        <p>
+          Most of my work sits at the boundary between a sensor and a decision. On the research side
+          that means taking physiological signals — electrocardiograms, lung sounds, EEG — and asking
+          how far classical feature engineering gets you before deep models earn their place. Three of
+          those studies are published, in <em>Biomedical Signal Processing and Control</em> and at IEEE
+          conferences, with Ismail M. El-Badawy as co-author.
+        </p>
+        <p>
+          On the hardware side I build the machines the signals come from: an Arduino line-following car,
+          a dual-ESP32 robotic arm with hand-motion tracking, an overhead-valve train designed in
+          SOLIDWORKS and simulated in Simulink, and the PCBs and mechanical parts that hold them together.
+        </p>
+      </div>
+      <ul class="about__focus reveal">
+        <li><span>01</span>Machine learning &amp; deep learning</li>
+        <li><span>02</span>Biomedical signal processing</li>
+        <li><span>03</span>Robotics &amp; embedded control</li>
+        <li><span>04</span>Mechanical design &amp; CAD</li>
+        <li><span>05</span>PCB design</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="section__head reveal">
+      <span class="section__num">02</span>
+      <h2>Research &amp; publications</h2>
+    </div>
+    <p class="section__intro reveal">
+      Peer-reviewed work on ECG and respiratory-sound classification, each with a DOI and an
+      open record on ORCID and Google Scholar.
+    </p>
+
+    <ol class="pubs">
+      <li class="pub reveal">
+        <div class="pub__marker" aria-hidden="true"></div>
+        <div class="pub__body">
+          <div class="pub__meta">
+            <span class="tag tag--journal">Journal</span>
+            <span class="pub__venue">Biomedical Signal Processing and Control · Vol. 130 · 2027</span>
+          </div>
+          <h3>ECG-based NSR, CHF, and ARR classification: Tradeoff between classical feature engineering and TCN-based deep features</h3>
+          <p class="pub__authors">E. A. Abd El-Razek, I. M. El-Badawy</p>
+          <p class="pub__note">Normal sinus rhythm, congestive heart failure and arrhythmia from ECG, weighing hand-crafted features against temporal convolutional network features.</p>
+          <a class="pub__link" href="https://doi.org/10.1016/j.bspc.2026.111530" target="_blank" rel="noopener">
+            doi.org/10.1016/j.bspc.2026.111530
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="pub reveal">
+        <div class="pub__marker" aria-hidden="true"></div>
+        <div class="pub__body">
+          <div class="pub__meta">
+            <span class="tag tag--conf">Conference</span>
+            <span class="pub__venue">2026 IEEE 9th International Conference on Signal and Image Processing Applications (ICSIPA) · 2026</span>
+          </div>
+          <h3>Pneumonia Detection Using Hjorth Parameters and Spectral Statistical Features of Respiratory Sounds</h3>
+          <p class="pub__authors">I. M. El-Badawy, E. A. Abd El-Razek, A. Khalel, Z. Omar</p>
+          <p class="pub__note">Time-domain Hjorth parameters combined with spectral statistics to separate healthy from pneumonia-affected lung sounds.</p>
+          <a class="pub__link" href="https://doi.org/10.1109/ICSIPA69622.2026.11720106" target="_blank" rel="noopener">
+            doi.org/10.1109/ICSIPA69622.2026.11720106
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="pub reveal">
+        <div class="pub__marker" aria-hidden="true"></div>
+        <div class="pub__body">
+          <div class="pub__meta">
+            <span class="tag tag--conf">Conference</span>
+            <span class="pub__venue">2026 International Conference on Machine Intelligence and Smart Innovation (ICMISI), Alexandria · pp. 6–11 · 2026</span>
+          </div>
+          <h3>Classification of Arrhythmia and Congestive Heart Failure Using Temporal, Spectral, and Wavelet Features of ECG Signals</h3>
+          <p class="pub__authors">E. A. Abd El-Razek, I. M. El-Badawy</p>
+          <p class="pub__note">A feature-level comparison across time, frequency and wavelet domains for arrhythmia and heart-failure detection.</p>
+          <a class="pub__link" href="https://doi.org/10.1109/ICMISI69868.2026.11584227" target="_blank" rel="noopener">
+            doi.org/10.1109/ICMISI69868.2026.11584227
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </li>
+    </ol>
+
+    <div class="research__links reveal">
+      <a class="chip" href="https://scholar.google.com/citations?user=Rn1LUDEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="chip" href="https://orcid.org/0009-0000-6822-1182" target="_blank" rel="noopener">ORCID 0009-0000-6822-1182</a>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section__head reveal">
+      <span class="section__num">03</span>
+      <h2>Projects</h2>
+    </div>
+    <p class="section__intro reveal">Nine public repositories, from research code to hardware that runs.</p>
+
+    <div class="cards">
+      <a class="card card--wide reveal" href="https://github.com/es1am-abdelhamid/EEG" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Research code</span><span class="card__lang">MATLAB · PyTorch</span></div>
+        <h3>Reduced-channel EEG emotion recognition</h3>
+        <p>Subject-calibrated features, functional-connectivity fusion and a hierarchical meta-ensemble for emotion recognition from a reduced EEG channel set. Reproducibility material for the study.</p>
+        <div class="card__tags"><span>EEG</span><span>connectivity</span><span>ensemble</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/ECG-Classifier-NSR_CHF" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Machine learning</span><span class="card__lang">Python</span></div>
+        <h3>ECG: NSR vs CHF</h3>
+        <p>Normal sinus rhythm against congestive heart failure using extracted ECG features, comparing an RBF SVM, a pruned decision tree and a feedforward ANN.</p>
+        <div class="card__tags"><span>ECG</span><span>scikit-learn</span><span>TensorFlow</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/2DOF_Robotic_Arm" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Robotics</span><span class="card__lang">C++ · ESP32</span></div>
+        <h3>Wireless 2-DOF robotic arm</h3>
+        <p>Two ESP32 boards: a hand controller with an MPU6050 for motion tracking, and a robot controller driving yaw and pitch joints, both reachable from a live browser dashboard.</p>
+        <div class="card__tags"><span>ESP32</span><span>MPU6050</span><span>web dashboard</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/RC_Car" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Embedded control</span><span class="card__lang">C++ · Arduino</span></div>
+        <h3>PD line follower with obstacle avoidance</h3>
+        <p>An Arduino Uno car tracking a line with two TCRT5000 sensors under PD control, plus an HC-SR04 routine that stops and sweeps a servo pair around obstacles. Proteus simulation and full design report included.</p>
+        <div class="card__tags"><span>Arduino</span><span>PD control</span><span>Proteus</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/OHV-pushrod-Engine-Mechanism" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Mechanical design</span><span class="card__lang">SOLIDWORKS · Simulink</span></div>
+        <h3>OHV pushrod valve train</h3>
+        <p>Design and analysis of an overhead-valve pushrod mechanism for a 328 cc engine: CAD assembly, kinematic and dynamic simulation, safety-factor checks, and a 3D-printed prototype.</p>
+        <div class="card__tags"><span>CAD</span><span>Simulink</span><span>3D printing</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/spam-classifier" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">NLP</span><span class="card__lang">Python</span></div>
+        <h3>SMS &amp; email spam detection</h3>
+        <p>TF-IDF vectorisation with an SVM classifier, packaged as an interactive Streamlit app you can type into and get a verdict from.</p>
+        <div class="card__tags"><span>TF-IDF</span><span>SVM</span><span>Streamlit</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/MNIST" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Deep learning</span><span class="card__lang">Python</span></div>
+        <h3>MNIST: ANN vs CNN</h3>
+        <p>Handwritten digit classification comparing a flat feedforward network with a convolutional one, both evaluated under K-fold cross-validation with confusion matrices.</p>
+        <div class="card__tags"><span>CNN</span><span>K-fold</span><span>TensorFlow</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/Housing-Price-Prediction" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Regression</span><span class="card__lang">Python</span></div>
+        <h3>California housing prices</h3>
+        <p>Random Forest, Gradient Boosting and a deep neural network on the California housing set, with correlation and geographic analysis up front.</p>
+        <div class="card__tags"><span>Random Forest</span><span>boosting</span><span>Keras</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/es1am-abdelhamid/Iris_Classifier" target="_blank" rel="noopener">
+        <span class="card__glow" aria-hidden="true"></span>
+        <div class="card__top"><span class="card__kind">Classification</span><span class="card__lang">Python</span></div>
+        <h3>Iris: five models, one split protocol</h3>
+        <p>Logistic regression, SVM, Random Forest, KNN and a neural network compared under 5-fold stratified cross-validation on Iris morphology.</p>
+        <div class="card__tags"><span>scikit-learn</span><span>stratified CV</span></div>
+        <span class="card__cta">View repository →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section__head reveal">
+      <span class="section__num">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="skill reveal">
+        <h3>Machine learning</h3>
+        <ul><li>Python</li><li>scikit-learn</li><li>TensorFlow / Keras</li><li>PyTorch</li><li>Feature engineering</li><li>Cross-validation</li></ul>
+      </div>
+      <div class="skill reveal">
+        <h3>Biomedical signals</h3>
+        <ul><li>ECG analysis</li><li>Respiratory sound analysis</li><li>EEG &amp; connectivity</li><li>Wavelet &amp; spectral features</li><li>Hjorth parameters</li><li>MATLAB</li></ul>
+      </div>
+      <div class="skill reveal">
+        <h3>Embedded &amp; control</h3>
+        <ul><li>Arduino</li><li>ESP32</li><li>Embedded C++</li><li>Sensor fusion</li><li>PD control</li><li>Proteus simulation</li></ul>
+      </div>
+      <div class="skill reveal">
+        <h3>Mechanical &amp; electronics</h3>
+        <ul><li>SOLIDWORKS</li><li>Simulink</li><li>Mechanical design</li><li>3D printing / FDM</li><li>PCB design</li><li>LaTeX</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--contact" id="contact">
+    <div class="section__head reveal">
+      <span class="section__num">05</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact reveal">
+      <p class="contact__lead">Open to research collaborations, internships and mechatronics work.</p>
+      <a class="contact__mail" href="mailto:eslamelshick@gmail.com">eslamelshick@gmail.com</a>
+      <div class="contact__links">
+        <a href="https://scholar.google.com/citations?user=Rn1LUDEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar<span>Publications</span></a>
+        <a href="https://github.com/es1am-abdelhamid" target="_blank" rel="noopener">GitHub<span>Code</span></a>
+        <a href="https://www.linkedin.com/in/es1am-abde1hamid" target="_blank" rel="noopener">LinkedIn<span>Profile</span></a>
+        <a href="https://orcid.org/0009-0000-6822-1182" target="_blank" rel="noopener">ORCID<span>0009-0000-6822-1182</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year">2026</span> Eslam A. Abd El-Razek · Cairo, Egypt</p>
+  <a href="#top" class="footer__top">Back to top ↑</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
