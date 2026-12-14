@@ -404,3 +404,39 @@ body.lb-lock{overflow:hidden}
   .pubs::before{transform:scaleY(1)}
   .ecg__pulse{stroke-dasharray:none;stroke-dashoffset:0}
 }
+
+/* experience */
+.xp{display:grid;gap:14px}
+.xp__item{
+  border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,26px);
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:transform .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
+}
+.xp__item:hover{transform:translateY(-4px);border-color:rgba(65,224,200,.32);box-shadow:0 30px 70px -46px rgba(65,224,200,.8)}
+.xp__meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:10px}
+.xp__meta .xp__co{color:var(--teal)}
+.xp__item h3{font-size:1.06rem;line-height:1.35;margin-bottom:8px}
+.xp__item p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* certifications and honours */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cert{
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.025);
+  transition:transform .4s var(--ease),border-color .4s var(--ease);
+}
+.cert:hover{transform:translateY(-3px);border-color:rgba(139,123,255,.4)}
+.cert--honour{border-color:rgba(65,224,200,.28);background:linear-gradient(160deg,rgba(65,224,200,.07),rgba(255,255,255,.012))}
+.cert h3{font-size:.95rem;line-height:1.35;margin-bottom:8px}
+.cert__meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0}
+.cert__meta .iss{color:var(--teal)}
+.cert p:not(.cert__meta){font-size:.86rem;color:var(--muted);margin:10px 0 0}
+
+/* keep the card image in its own box so it can never sit on the title */
+.card__media{flex:0 0 auto;min-height:0}
+.card h3{position:relative;z-index:1}
+
+@media (max-width:640px){
+  .nav__links{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 46px);padding-bottom:2px}
+  .nav__links::-webkit-scrollbar{display:none}
+  .nav__links a{flex:0 0 auto}
+}
