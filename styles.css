@@ -228,7 +228,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip:hover{color:var(--ink);border-color:rgba(65,224,200,.45);background:rgba(65,224,200,.08);transform:translateY(-2px)}
 
 /* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start}
 .card{
   position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;
   border:1px solid var(--line);border-radius:var(--radius);padding:26px;
@@ -236,6 +236,24 @@ ul,ol{margin:0;padding:0;list-style:none}
   transition:transform .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
 }
 .card--wide{grid-column:span 2}
+@media (min-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* imageless research-code card: a full-width band with the text split in two columns */
+.card--band{
+  grid-column:1/-1;display:grid;align-items:start;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  grid-template-areas:"top top" "title tags" "desc tags" "desc cta";
+  gap:8px 36px;
+}
+.card--band .card__top{grid-area:top}
+.card--band h3{grid-area:title;font-size:clamp(1.1rem,2vw,1.35rem)}
+.card--band p{grid-area:desc;max-width:62ch}
+.card--band .card__tags{grid-area:tags;margin:0;padding:0;justify-content:flex-end}
+.card--band .card__cta{grid-area:cta;justify-self:end;align-self:end}
+@media (max-width:899px){
+  .card--band{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "title" "desc" "tags" "cta";gap:10px}
+  .card--band .card__tags{justify-content:flex-start}
+  .card--band .card__cta{justify-self:start}
+}
 @media (max-width:760px){.card--wide{grid-column:auto}}
 .card:hover{transform:translateY(-6px);border-color:rgba(139,123,255,.4);box-shadow:0 30px 70px -40px rgba(139,123,255,.7)}
 .card__glow{
