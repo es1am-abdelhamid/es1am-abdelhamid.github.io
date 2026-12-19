@@ -10,9 +10,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="drawGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#41e0c8" stop-opacity="0"/>
+    <stop offset="22%" stop-color="#41e0c8" stop-opacity=".85"/>
+    <stop offset="58%" stop-color="#8b7bff" stop-opacity=".85"/>
+    <stop offset="100%" stop-color="#8b7bff" stop-opacity="0"/>
+  </linearGradient>
+</defs></svg>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__mark">
+    <svg viewBox="0 0 420 120" role="presentation">
+      <defs>
+        <linearGradient id="introGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#41e0c8" stop-opacity="0"/>
+          <stop offset="28%" stop-color="#41e0c8"/>
+          <stop offset="72%" stop-color="#8b7bff"/>
+          <stop offset="100%" stop-color="#8b7bff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="intro__trace" d="M0 60 H70 l14 -34 12 68 12 -34 H170 l16 -46 14 92 14 -46 H280 l12 -22 10 44 10 -22 H360 l14 -30 12 60 10 -30 H420"/>
+    </svg>
+    <span class="intro__name">Eslam A. Abd El-Razek</span>
+  </div>
+</div>
+<nav class="rail" id="rail" aria-label="Section progress"></nav>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
@@ -35,6 +60,7 @@
 </header>
 
 <main id="top">
+  <div class="hero__scrolly">
   <section class="hero" id="hero">
     <div class="hero__aurora" aria-hidden="true">
       <span class="blob blob--1"></span>
@@ -68,6 +94,8 @@
         <div class="stat"><dt>Publications</dt><dd><span class="count" data-count="3">0</span></dd></div>
         <div class="stat"><dt>Public repositories</dt><dd><span class="count" data-count="9">0</span></dd></div>
         <div class="stat"><dt>IEEE conferences</dt><dd><span class="count" data-count="2">0</span></dd></div>
+        <div class="stat"><dt>Projects</dt><dd><span class="count" data-count="4">0</span></dd></div>
+        <div class="stat"><dt>Internships</dt><dd><span class="count" data-count="2">0</span></dd></div>
       </dl>
       </div>
     </div>
@@ -88,6 +116,7 @@
       <p class="hero__signal-label">biomedical signals → features → decisions</p>
     </div>
   </section>
+  </div>
 
   <section class="section" id="about">
     <div class="section__head reveal">
@@ -124,6 +153,8 @@
   </section>
 
   <section class="section" id="research">
+    <div class="research__grid">
+    <div class="research__aside">
     <div class="section__head reveal">
       <span class="section__num">02</span>
       <h2>Research &amp; publications</h2>
@@ -132,7 +163,8 @@
       Peer-reviewed work on ECG and respiratory-sound classification, each with a DOI and an
       open record on ORCID and Google Scholar.
     </p>
-
+    </div>
+    <div class="research__main">
     <ol class="pubs">
       <li class="pub reveal">
         <div class="pub__marker" aria-hidden="true"></div>
@@ -189,6 +221,8 @@
     <div class="research__links reveal">
       <a class="chip" href="https://scholar.google.com/citations?user=Rn1LUDEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
       <a class="chip" href="https://orcid.org/0009-0000-6822-1182" target="_blank" rel="noopener">ORCID 0009-0000-6822-1182</a>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -378,6 +412,8 @@
       <span class="section__num">07</span>
       <h2>Skills</h2>
     </div>
+    <div class="marquee" id="skillMarquee" aria-hidden="true"></div>
+    <svg class="drawline" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1000" d="M0 30 H180 l10 -18 8 36 8 -18 H320 l12 -24 10 48 10 -24 H520 l9 -12 7 24 7 -12 H700 l10 -16 9 32 8 -16 H900"/></svg>
     <div class="skills">
       <div class="skill reveal">
         <h3>Machine learning</h3>
@@ -512,6 +548,7 @@
       <span class="section__num">09</span>
       <h2>Contact</h2>
     </div>
+    <svg class="drawline drawline--contact" viewBox="0 0 900 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1000" d="M0 40 H120 l10 -22 9 44 9 -22 H260 l14 -34 12 68 12 -34 H430 l10 -18 8 36 8 -18 H620 l12 -26 10 52 10 -26 H900"/></svg>
     <div class="contact reveal">
       <p class="contact__lead">Open to research collaborations, internships and mechatronics work.</p>
       <a class="contact__mail" href="mailto:eslamelshick@gmail.com">eslamelshick@gmail.com</a>
@@ -544,6 +581,6 @@
   <a href="#top" class="footer__top">Back to top ↑</a>
 </footer>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
