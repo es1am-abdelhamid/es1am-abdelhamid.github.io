@@ -511,3 +511,111 @@ body.lb-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .hero__portrait{opacity:1;transform:none;animation:none}
 }
+
+/* ==========================================================================
+   motion layer v2  —  added on top of the existing motion, nothing replaced
+   ========================================================================== */
+
+/* anchor landing clears the fixed nav */
+section[id]{scroll-margin-top:86px}
+
+/* visible keyboard focus everywhere (hover states already existed) */
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gal__item:focus-visible,.card:focus-visible{outline-offset:2px}
+
+/* counters keep their width while counting */
+.count{font-variant-numeric:tabular-nums}
+.cert__meta .count,.cad__meta .count{font-variant-numeric:tabular-nums}
+
+/* ---------- hero: living background ---------- */
+.hero__canvas{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  opacity:.7;mix-blend-mode:screen;
+}
+
+/* ---------- hero: staggered copy entrance ---------- */
+.hero__copy > :not(.hero__title){animation:heroIn .95s var(--ease) both}
+.hero__copy > .eyebrow{animation-delay:.16s}
+.hero__copy > .hero__lead{animation-delay:.46s}
+.hero__copy > .hero__actions{animation-delay:.58s}
+.hero__copy > .stats{animation-delay:.7s}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
+
+/* ---------- child stagger for lists and grids (class added by app.js) ---------- */
+.st{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.st.is-in{opacity:1;transform:none}
+
+/* ---------- nav: sliding active-section pill ---------- */
+.nav__links{position:relative}
+.nav__ind{
+  position:absolute;top:50%;left:0;height:30px;margin-top:-15px;width:0;
+  border-radius:999px;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 100% at 50% 50%,rgba(65,224,200,.17),rgba(65,224,200,.04) 72%,transparent);
+  border:1px solid rgba(65,224,200,.22);
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .4s var(--ease);
+}
+.nav__ind.is-on{opacity:1}
+
+/* ---------- pointer spotlight on cards ---------- */
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(65,224,200,.13),transparent 68%);
+  opacity:0;transition:opacity .45s var(--ease);
+}
+.card:hover::after,.card:focus-visible::after{opacity:1}
+.cert,.cad__item,.xp__item,.skill{position:relative;overflow:hidden}
+.cert::after,.cad__item::after,.xp__item::after,.skill::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(139,123,255,.14),transparent 70%);
+  opacity:0;transition:opacity .45s var(--ease);
+}
+.cert:hover::after,.cert:focus-visible::after,
+.cad__item:hover::after,
+.xp__item:hover::after,
+.skill:hover::after{opacity:1}
+
+/* ---------- gallery: hover sheen sweep ---------- */
+.gal:not(.gal--docs) .gal__item::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 64%);
+  transform:translate3d(-130%,0,0);
+  transition:transform .85s var(--ease),opacity .3s var(--ease);
+}
+.gal:not(.gal--docs) .gal__item:hover::before,
+.gal:not(.gal--docs) .gal__item:focus-visible::before{transform:translate3d(130%,0,0);opacity:1}
+
+/* ---------- section headings: scroll drift (offsets set by app.js) ---------- */
+.section__head .section__num{transform:translate3d(0,var(--d1,0px),0);will-change:transform}
+.section__head h2{transform:translate3d(0,var(--d2,0px),0);will-change:transform}
+
+/* ---------- lightbox: open/close micro-interactions ---------- */
+.lightbox .lb__btn{
+  opacity:0;transform:scale(.82);
+  transition:opacity .3s var(--ease),transform .35s var(--ease),background .3s var(--ease),border-color .3s var(--ease);
+}
+.lightbox.is-open .lb__btn{opacity:1;transform:none}
+.lightbox.is-open .lb__close{transition-delay:.08s}
+.lightbox.is-open .lb__prev{transition-delay:.15s}
+.lightbox.is-open .lb__next{transition-delay:.22s}
+.lightbox img.is-swap{animation:lbSwap .5s var(--ease)}
+@keyframes lbSwap{from{opacity:0;transform:translate3d(0,14px,0) scale(.985)}to{opacity:1;transform:none}}
+
+/* ---------- reduced motion: everything new goes calm too ---------- */
+@media (prefers-reduced-motion:reduce){
+  .hero__canvas{display:none}
+  .hero__copy > :not(.hero__title){animation:none;opacity:1;transform:none}
+  .st{opacity:1;transform:none;transition:none}
+  .nav__ind{display:none}
+  .card::after,.cert::after,.cad__item::after,.xp__item::after,.skill::after{display:none}
+  .gal:not(.gal--docs) .gal__item::before{display:none}
+  .section__head .section__num,.section__head h2{transform:none;will-change:auto}
+  .lightbox .lb__btn{opacity:1;transform:none}
+  .lightbox img.is-swap{animation:none}
+  .reveal,.gal__item{opacity:1;transform:none}
+}
+
+/* cards that own their own transition still need the reveal fade */
+.card.reveal,.cert.reveal,.cad__item.reveal,.xp__item.reveal,.skill.reveal{
+  transition:opacity .7s var(--ease),transform .45s var(--ease),
+             border-color .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease);
+}
