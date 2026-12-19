@@ -619,3 +619,290 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
   transition:opacity .7s var(--ease),transform .45s var(--ease),
              border-color .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease);
 }
+
+
+/* ==========================================================================
+   motion layer v3  —  cinematic pass. additive only: nothing above is removed
+   ========================================================================== */
+
+/* sticky needs a non-clipping scroll container: clip keeps overflow hidden
+   visually without turning <body> into the scrollport */
+body{overflow-x:hidden;overflow-x:clip}
+
+/* ---------- 0. page-load intro (<=1s, skippable) ---------- */
+.intro{
+  position:fixed;inset:0;z-index:95;display:grid;place-items:center;gap:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,#0b0d14 0%,#07080c 70%);
+  animation:introOut .5s var(--ease) .55s forwards;
+}
+.intro.is-done{animation:none;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s var(--ease)}
+.intro__mark{display:flex;flex-direction:column;align-items:center;gap:16px}
+.intro__mark svg{width:min(58vw,340px);height:auto;overflow:visible}
+.intro__trace{fill:none;stroke:url(#introGrad);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:520;stroke-dashoffset:520;animation:introDraw .95s var(--ease) .05s forwards;
+  filter:drop-shadow(0 0 8px rgba(65,224,200,.55))}
+.intro__name{
+  font-size:clamp(.78rem,2.4vw,1rem);letter-spacing:.34em;text-transform:uppercase;
+  font-family:"JetBrains Mono",monospace;color:rgba(238,241,246,.72);
+  opacity:0;animation:introName .7s var(--ease) .18s forwards;
+}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introName{to{opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* ---------- 1. progress: bar + trailing head + section rail ---------- */
+.progress{height:3px;background:rgba(255,255,255,.05)}
+.progress span{position:relative;box-shadow:0 0 18px rgba(65,224,200,.65),0 0 40px rgba(139,123,255,.35)}
+.progress span::after{
+  content:"";position:absolute;right:0;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 12px rgba(65,224,200,.9);transform:translate3d(50%,0,0);
+}
+.rail{
+  position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;
+  display:flex;flex-direction:column;gap:12px;pointer-events:auto;
+}
+.rail a{
+  position:relative;display:block;width:9px;height:9px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);background:transparent;
+  transition:transform .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+}
+.rail a::after{
+  content:attr(data-label);position:absolute;right:20px;top:50%;white-space:nowrap;
+  transform:translate3d(6px,-50%,0);opacity:0;pointer-events:none;
+  font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);background:rgba(11,13,20,.9);border:1px solid var(--line);border-radius:5px;padding:3px 7px;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.rail a:hover::after,.rail a:focus-visible::after{opacity:1;transform:translate3d(0,-50%,0)}
+.rail a:hover{transform:scale(1.35);border-color:rgba(65,224,200,.7)}
+.rail a.is-on{background:var(--teal);border-color:transparent;box-shadow:0 0 0 3px rgba(65,224,200,.16),0 0 14px rgba(65,224,200,.8);transform:scale(1.2)}
+@media (max-width:1180px){.rail{display:none}}
+
+/* ---------- 2. hero: pinned scrollytelling stage ---------- */
+@media (min-width:900px){
+  .hero__scrolly{position:relative;height:162vh}
+  .hero{position:sticky;top:0;height:100svh;min-height:100svh}
+}
+.hero__aurora{will-change:transform}
+.hero__grid{will-change:transform}
+.hero__inner{will-change:transform,opacity}
+.hero__signal{will-change:transform}
+
+/* the ECG traces itself, then settles into its travelling pulse */
+.ecg__pulse{filter:drop-shadow(0 0 7px rgba(65,224,200,.6))}
+.hero__signal-label{opacity:0;animation:heroIn 1s var(--ease) 1.9s both}
+
+/* ---------- 3. section transitions: directional, choreographed ---------- */
+.section{position:relative}
+.section::before{
+  content:"";position:absolute;left:clamp(18px,4vw,44px);right:clamp(18px,4vw,44px);top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 18%,rgba(65,224,200,.5) 50%,rgba(255,255,255,.16) 82%,transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease);
+}
+.section.is-seen::before{transform:scaleX(1)}
+
+/* directional reveal variants (attr set by app.js) */
+.reveal[data-anim="left"]{transform:translate3d(-36px,16px,0)}
+.reveal[data-anim="right"]{transform:translate3d(36px,16px,0)}
+.reveal[data-anim="zoom"]{transform:translate3d(0,30px,0) scale(.962)}
+.reveal[data-anim="up"]{transform:translate3d(0,34px,0)}
+.reveal.is-in[data-anim]{transform:none}
+
+/* 3D entry for grid children */
+.cards,.certs,.cad,.skills,.xp{perspective:1200px}
+.cards>.card.reveal,.certs>.cert.reveal,.cad>.cad__item.reveal,.skills>.skill.reveal,.xp>.xp__item.reveal{
+  transform-origin:50% 0;
+}
+.cards>.card.reveal[data-anim="zoom"],.certs>.cert.reveal[data-anim="zoom"],
+.cad>.cad__item.reveal[data-anim="zoom"],.skills>.skill.reveal[data-anim="zoom"]{
+  transform:translate3d(0,34px,0) rotateX(7deg) scale(.98);
+}
+
+/* animated gradient border on the section number frame + sticky panel */
+@property --frm{syntax:'<angle>';inherits:false;initial-value:0deg}
+.section__num{
+  border:1px solid transparent;
+  background:linear-gradient(#07080c,#07080c) padding-box,
+             conic-gradient(from var(--frm),var(--teal),var(--violet),var(--amber),var(--teal)) border-box;
+  animation:frmSpin 9s linear infinite;
+}
+@keyframes frmSpin{to{--frm:360deg}}
+.section__head{position:relative;padding-bottom:12px}
+.section__head::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:linear-gradient(90deg,rgba(65,224,200,.55),rgba(139,123,255,.4),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.15s var(--ease) .1s;
+}
+.section__head.is-in::after{transform:scaleX(1)}
+
+/* ---------- 4. research: sticky column + scroll-filled timeline ---------- */
+@media (min-width:960px){
+  .research__grid{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:clamp(30px,4vw,68px);align-items:start}
+  .research__aside{position:sticky;top:112px}
+  .research__aside .section__intro{margin-bottom:26px}
+  .research__aside::after{
+    content:"";position:absolute;left:-22px;top:-10px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(65,224,200,.16),transparent 68%);
+    filter:blur(8px);pointer-events:none;animation:asideGlow 11s ease-in-out infinite;
+  }
+  @keyframes asideGlow{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,22px,0) scale(1.18)}}
+  .research__main{min-width:0}
+}
+.pubs{perspective:900px}
+.pubs::before{
+  transform:scaleY(var(--pubfill,0));
+  transition:none;
+}
+.pubs.is-in::before{transform:scaleY(var(--pubfill,0))}
+.pub.reveal{transform:translate3d(0,40px,0) rotateX(10deg);transform-origin:50% 0}
+.pub.reveal.is-in{transform:none}
+.pub__marker{transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.pub:hover .pub__marker{border-color:rgba(65,224,200,.9);box-shadow:0 0 0 6px rgba(65,224,200,.08)}
+
+/* ---------- 5. marquee of the tools already listed in Skills ---------- */
+.marquee{
+  position:relative;overflow:hidden;margin:0 0 30px;padding:13px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.marquee__track{display:flex;width:max-content;will-change:transform;animation:marquee 42s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__item{
+  display:inline-flex;align-items:center;gap:30px;padding-right:30px;
+  font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.42);white-space:nowrap;
+}
+.marquee__item::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--teal);opacity:.55;flex:none}
+@keyframes marquee{to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- 6. decorative SVG line art that draws when it enters view ---------- */
+.drawline{display:block;width:100%;height:auto;overflow:visible;margin:0 0 30px;opacity:.55}
+.drawline path{
+  fill:none;stroke:url(#drawGrad);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+}
+.drawline.is-drawn path{transition:stroke-dashoffset 2.1s cubic-bezier(.3,.7,.2,1);stroke-dashoffset:0}
+.drawline--contact{margin-top:8px;margin-bottom:36px}
+
+/* ---------- 7. five-up stats row ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:clamp(18px,3vw,46px);align-items:start}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}}
+
+/* ---------- 8. certificate cards: 3D depth reveal ---------- */
+.cert{transform-style:preserve-3d;perspective:900px}
+.cert__depth{
+  position:absolute;inset:0;z-index:0;display:flex;align-items:flex-end;justify-content:flex-end;
+  padding:14px 16px;text-align:right;pointer-events:none;
+  font-family:"JetBrains Mono",monospace;font-weight:500;
+  font-size:clamp(.72rem,1.5vw,.95rem);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(65,224,200,.24);
+  opacity:0;transform:translate3d(0,10px,-46px) scale(.94);
+  transition:opacity .55s var(--ease),transform .7s var(--ease);
+}
+.cert:hover .cert__depth,.cert:focus-within .cert__depth{opacity:1;transform:translate3d(0,0,-28px) scale(1)}
+.cert h3,.cert__meta,.cert p{position:relative;z-index:1}
+.cert h3,.cert__meta{transition:transform .55s var(--ease)}
+.cert:hover h3,.cert:focus-within h3{transform:translate3d(0,0,22px)}
+.cert:hover .cert__meta,.cert:focus-within .cert__meta{transform:translate3d(0,0,26px);text-shadow:0 0 16px rgba(65,224,200,.45)}
+.cert:hover .cert__meta .iss,.cert:focus-within .cert__meta .iss{color:#7ff0dd}
+.cert--honour{position:relative}
+.cert--honour::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(65,224,200,.22),transparent 42%);
+  opacity:0;transform:translate3d(-18%,0,0);transition:opacity .5s var(--ease),transform .7s var(--ease);
+}
+.cert--honour:hover::before{opacity:1;transform:none}
+
+/* ---------- 9. project cards: depth overlay caption on the media ---------- */
+.card__media{position:relative;overflow:hidden}
+.card__shot{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  display:flex;align-items:center;gap:10px;padding:30px 14px 11px;
+  font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(238,241,246,.86);background:linear-gradient(transparent,rgba(4,5,8,.94));
+  transform:translate3d(0,102%,0);opacity:0;
+  transition:transform .55s var(--ease),opacity .35s var(--ease);
+}
+.card__shot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover .card__shot,.card:focus-within .card__shot{transform:none;opacity:1}
+/* unmask sweep across the image */
+.card__media::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.14) 50%,transparent 66%);
+  transform:translate3d(-120%,0,0);opacity:0;
+  transition:transform .9s var(--ease),opacity .3s var(--ease);
+}
+.card:hover .card__media::after{transform:translate3d(120%,0,0);opacity:1}
+.card h3{transition:transform .45s var(--ease)}
+.card:hover h3{transform:translate3d(0,-2px,0)}
+
+/* ---------- 10. gallery tiles: zoom + diagonal unmask on hover ---------- */
+.gal__item img{transition:transform .9s var(--ease),filter .6s var(--ease)}
+.gal__item:hover img,.gal__item:focus-visible img{transform:scale(1.09)}
+.gal:not(.gal--docs) .gal__item::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(7,8,12,.72),transparent 62%);
+  transform:translate3d(0,0,0);transition:transform .8s var(--ease),opacity .6s var(--ease);
+}
+.gal:not(.gal--docs) .gal__item:hover::after,
+.gal:not(.gal--docs) .gal__item:focus-visible::after{transform:translate3d(0,-102%,0);opacity:.2}
+.gal__cap{z-index:3}
+
+/* ---------- 11. magnetic buttons / links ---------- */
+.btn,.chip,.contact__mail,.nav__brand,.footer__top,.card__links a,.cad__links a,.pub__link{
+  will-change:transform;
+  transition:transform .3s var(--ease),background .35s var(--ease),box-shadow .4s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
+}
+.btn--primary{box-shadow:0 0 0 0 rgba(65,224,200,0)}
+.btn--primary:hover{box-shadow:0 16px 44px -14px rgba(65,224,200,.75),0 0 0 1px rgba(65,224,200,.25)}
+.btn--primary::before{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(65,224,200,.55),transparent 66%);
+  opacity:0;transform:scale(.8);transition:opacity .45s var(--ease),transform .5s var(--ease);
+}
+.btn--primary:hover::before{opacity:.55;transform:scale(1.05)}
+.btn--primary::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+  transform:translate3d(-120%,0,0);opacity:0;
+}
+.btn--primary:hover::after{animation:btnSweep .9s var(--ease) forwards}
+@keyframes btnSweep{0%{transform:translate3d(-120%,0,0);opacity:.9}100%{transform:translate3d(120%,0,0);opacity:0}}
+.chip:hover{box-shadow:0 12px 30px -16px rgba(65,224,200,.8)}
+.contact__mail:hover{text-shadow:0 0 22px rgba(65,224,200,.45)}
+
+/* ---------- 12. reduced motion: calm and complete ---------- */
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+  .rail{display:none}
+  .progress span::after{display:none}
+  .hero__scrolly{height:auto!important}
+  .hero{position:relative!important;height:auto!important}
+  .hero__aurora,.hero__grid,.hero__inner,.hero__signal{transform:none!important;opacity:1!important;will-change:auto}
+  .section::before,.section__head::after{transform:scaleX(1);transition:none}
+  .section__num{animation:none;border-color:rgba(65,224,200,.28);background:transparent}
+  .reveal[data-anim]{transform:none}
+  .pub.reveal{transform:none}
+  .cards>.card.reveal[data-anim="zoom"],.certs>.cert.reveal[data-anim="zoom"],
+  .cad>.cad__item.reveal[data-anim="zoom"],.skills>.skill.reveal[data-anim="zoom"]{transform:none}
+  .pubs::before,.pubs.is-in::before{transform:scaleY(1)}
+  .marquee__track{animation:none}
+  .drawline path{stroke-dashoffset:0}
+  .cert__depth{display:none}
+  .cert:hover h3,.cert:hover .cert__meta,.card:hover h3{transform:none}
+  .card__shot{display:none}
+  .card__media::after,.gal:not(.gal--docs) .gal__item::after{display:none}
+  .btn::after,.btn::before{display:none}
+  .hero__signal-label{opacity:1;animation:none}
+  .research__aside::after{animation:none}
+}
+
+/* narrow screens: vertical-only reveal offsets, so nothing ever pushes the
+   layout viewport wider than the phone */
+@media (max-width:760px){
+  .reveal[data-anim="left"],.reveal[data-anim="right"]{transform:translate3d(0,26px,0)}
+  .cards>.card.reveal[data-anim="zoom"],.certs>.cert.reveal[data-anim="zoom"],
+  .cad>.cad__item.reveal[data-anim="zoom"],.skills>.skill.reveal[data-anim="zoom"]{transform:translate3d(0,26px,0) scale(.985)}
+}
